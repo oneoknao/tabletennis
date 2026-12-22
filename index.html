@@ -398,7 +398,7 @@
                         <div class="p-2.5 rounded-lg bg-purple-100 border border-purple-200 flex justify-between items-center gap-2">
                             <div>
                                 <p class="font-bold text-purple-800">😰 ミスター同格アレルギー</p>
-                                <p class="text-[10px] text-gray-600">レート差±50pt以内の接戦勝率が部内ワースト</p>
+                                <p class="text-[10px] text-gray-600">本人平均勝率と比べて同格戦(±50pt)の落ち込みが最大</p>
                             </div>
                             <div class="text-right">
                                 <p v-if="allTimeMrRecords.mrCloseAllergy" class="font-bold text-gray-800">{{ allTimeMrRecords.mrCloseAllergy.name }}</p>
@@ -409,7 +409,7 @@
                         <div class="p-2.5 rounded-lg bg-yellow-50 border border-yellow-200 flex justify-between items-center gap-2">
                             <div>
                                 <p class="font-bold text-yellow-800">🎯 ミスター〇〇専用機（最悪相性）</p>
-                                <p class="text-[10px] text-gray-600">通算10戦以上で最も勝率が低い組み合わせ</p>
+                                <p class="text-[10px] text-gray-600">通算10戦以上で本人平均勝率からの落ち込みが最大の相手</p>
                             </div>
                             <div class="text-right">
                                 <p v-if="allTimeMrRecords.mrOpponentSpecific" class="font-bold text-gray-800">{{ allTimeMrRecords.mrOpponentSpecific.name }}</p>
@@ -456,10 +456,10 @@
                         </ul>
                         <p class="pt-1"><strong>🎪 不名誉系・月間「ミスター〇〇」（毎月自動確定）：</strong></p>
                         <ul class="space-y-1">
-                            <li>・<strong>🏠 ミスター内弁慶</strong>：格下勝率 − 格上勝率のギャップが最大（各3戦以上）</li>
-                            <li>・<strong>🌧 ミスターブルーマンデー</strong>：月曜日の勝率が部内ワースト（3戦以上）</li>
-                            <li>・<strong>🪫 ミスター金曜ガス欠</strong>：金曜日の勝率が部内ワースト（3戦以上）</li>
-                            <li>・<strong>🐢 ミスタースロースターター</strong>：その日の1試合目の勝率が部内ワースト（3戦以上）</li>
+                            <li>・<strong>🏠 ミスター内弁慶</strong>：1位・レート最上位を除く中堅で、格下勝率60%以上＆格上勝率40%以下かつギャップ最大（各3戦以上）</li>
+                            <li>・<strong>🌧 ミスターブルーマンデー</strong>：本人平均勝率 − 月曜勝率の落差が最大（月曜3戦以上）</li>
+                            <li>・<strong>🪫 ミスター金曜ガス欠</strong>：本人平均勝率 − 金曜勝率の落差が最大（金曜3戦以上）</li>
+                            <li>・<strong>🐢 ミスタースロースターター</strong>：当日2戦目以降勝率 − 当日1戦目勝率の落差が最大（各3戦以上）</li>
                             <li>・<strong>💸 ミスター格下取りこぼし</strong>：低レート相手への敗数が最多</li>
                         </ul>
                     </div>
@@ -1172,8 +1172,8 @@
 
                 // 6. ミスター練習番長 (通常勝率 - 入替戦勝率)
                 let mrPracticeKing = null, bestPracGap = 0;
-                // 7. ミスター同格アレルギー (レート差±50pt勝率ワースト)
-                let mrCloseAllergy = null, worstCloseRate = 2;
+                // 7. ミスター同格アレルギー (本人平均勝率 - 同格±50pt勝率の落差最大)
+                let mrCloseAllergy = null, bestCloseDrop = 0;
                 // 9. ミスター〇曜日の男 (月〜金で平均勝率との乖離最大)
                 let mrWeekdayMan = null, bestDowDev = 0;
                 // 10. ミスター月末失速 (月初中盤勝率 - 月末勝率)
@@ -1192,11 +1192,13 @@
                             mrPracticeKing = { id, name, detail: `通常${Math.round(nr*100)}% → 入替戦${Math.round(rr*100)}%` };
                         }
                     }
-                    if (st.closeGames >= 10) {
+                    if (st.games >= 15 && st.closeGames >= 10) {
+                        const avg = st.wins / st.games;
                         const cr = st.closeWins / st.closeGames;
-                        if (cr < worstCloseRate) {
-                            worstCloseRate = cr;
-                            mrCloseAllergy = { id, name, detail: `同格戦 ${Math.round(cr*100)}% (${st.closeWins}/${st.closeGames}勝)` };
+                        const drop = avg - cr;
+                        if (drop > bestCloseDrop) {
+                            bestCloseDrop = drop;
+                            mrCloseAllergy = { id, name, detail: `平均${Math.round(avg*100)}% → 同格${Math.round(cr*100)}% (-${Math.round(drop*100)}%)` };
                         }
                     }
                     if (st.games >= 15) {
@@ -1228,26 +1230,31 @@
                     }
                 });
 
-                // 8. ミスター〇〇専用機（通算10戦以上の最悪相性）
-                let mrOpponentSpecific = null, worstH2HRate = 2;
+                // 8. ミスター〇〇専用機（通算10戦以上で本人平均勝率からの落差最大）
+                let mrOpponentSpecific = null, bestOppDrop = 0;
                 const h2h = this.allTimeH2HMap;
                 const activeList = this.activeMembers;
                 for (let i = 0; i < activeList.length; i++) {
+                    const a = activeList[i];
+                    const ast = agg[a.id];
+                    if (!ast || ast.games < 15) continue;
+                    const avgA = ast.wins / ast.games;
                     for (let j = 0; j < activeList.length; j++) {
                         if (i === j) continue;
-                        const a = activeList[i], b = activeList[j];
+                        const b = activeList[j];
                         const w = h2h[`${a.id}__${b.id}`] || 0;
                         const l = h2h[`${b.id}__${a.id}`] || 0;
                         const total = w + l;
                         if (total >= 10) {
                             const rate = w / total;
-                            if (rate < worstH2HRate) {
-                                worstH2HRate = rate;
+                            const drop = avgA - rate;
+                            if (drop > bestOppDrop) {
+                                bestOppDrop = drop;
                                 mrOpponentSpecific = {
                                     id: a.id,
                                     name: `${a.name}（ミスター${b.name}専用機）`,
                                     shortTitle: `ミスター${b.name}専用機`,
-                                    detail: `対${b.name} ${Math.round(rate*100)}% (${w}勝${l}敗)`
+                                    detail: `対${b.name} ${Math.round(rate*100)}% (平均比-${Math.round(drop*100)}%)`
                                 };
                             }
                         }
@@ -1269,24 +1276,28 @@
                 if (rec.mrCloseAllergy?.id === sId) tags.push({ label: `😰 ミスター同格アレルギー (${rec.mrCloseAllergy.detail})`, cls: 'bg-purple-100 text-purple-800' });
                 if (rec.mrMonthEndSlump?.id === sId) tags.push({ label: `📉 ミスター月末失速 (${rec.mrMonthEndSlump.detail})`, cls: 'bg-gray-200 text-gray-800' });
 
-                // 個人ごとの「ミスター〇〇専用機」&「ミスター〇〇キラー」（10戦以上）
+                // 個人ごとの「ミスター〇〇専用機」&「ミスター〇〇キラー」（10戦以上・平均比落差）
                 const h2h = this.allTimeH2HMap;
-                let worstOpp = null, worstR = 2, bestOpp = null, bestR = -1;
+                const myAgg = this.allTimeAggregatedStats[sId];
+                const myAvg = (myAgg && myAgg.games > 0) ? (myAgg.wins / myAgg.games) : 0.5;
+                let worstOpp = null, maxDrop = 0.08, bestOpp = null, maxBoost = 0.08;
                 this.activeMembers.forEach(o => {
                     if (o.id === sId) return;
                     const w = h2h[`${sId}__${o.id}`] || 0;
                     const l = h2h[`${o.id}__${sId}`] || 0;
                     if (w + l >= 10) {
                         const r = w / (w + l);
-                        if (r < worstR) { worstR = r; worstOpp = { name: o.name, pct: Math.round(r * 100) }; }
-                        if (r > bestR) { bestR = r; bestOpp = { name: o.name, pct: Math.round(r * 100) }; }
+                        const drop = myAvg - r;
+                        const boost = r - myAvg;
+                        if (drop > maxDrop) { maxDrop = drop; worstOpp = { name: o.name, pct: Math.round(r * 100), diff: Math.round(drop * 100) }; }
+                        if (boost > maxBoost) { maxBoost = boost; bestOpp = { name: o.name, pct: Math.round(r * 100), diff: Math.round(boost * 100) }; }
                     }
                 });
-                if (worstOpp && worstOpp.pct < 50) {
-                    tags.push({ label: `🎯 ミスター${worstOpp.name}専用機 (${worstOpp.pct}%)`, cls: 'bg-yellow-100 text-yellow-800' });
+                if (worstOpp) {
+                    tags.push({ label: `🎯 ミスター${worstOpp.name}専用機 (${worstOpp.pct}% / 平均比-${worstOpp.diff}%)`, cls: 'bg-yellow-100 text-yellow-800' });
                 }
-                if (bestOpp && bestOpp.pct >= 60) {
-                    tags.push({ label: `⚔ ミスター${bestOpp.name}キラー (${bestOpp.pct}%)`, cls: 'bg-green-100 text-green-700' });
+                if (bestOpp) {
+                    tags.push({ label: `⚔ ミスター${bestOpp.name}キラー (${bestOpp.pct}% / 平均比+${bestOpp.diff}%)`, cls: 'bg-green-100 text-green-700' });
                 }
 
                 // 個人ごとの「ミスター〇曜日の男」（5戦以上ある曜日で平均勝率との乖離最大）
@@ -1996,16 +2007,16 @@
                 });
                 this.matchToEdit = null;
             },
-            // Phase 3+: 月間称号（名誉4枠＋不名誉ミスター5枠）の算出
-            computeMonthlyTitlesFromStats(memberStats, giantKillerId) {
+            // Phase 3+: 月間称号（名誉4枠＋不名誉ミスター5枠：相対落差＆1位除外ルール）
+            computeMonthlyTitlesFromStats(memberStats, giantKillerId, topExcludeIds = new Set()) {
                 let maxWins = 0, mostWins = [];
                 let maxRate = 0, bestRate = [];
                 let maxGain = 0, biggestGain = [];
-                // 月間ミスター5枠
+                // 月間ミスター5枠（相対落差ベース）
                 let maxUchiGap = 0, mrUchibenkei = [];
-                let minMonRate = 2, mrBlueMonday = [];
-                let minFriRate = 2, mrFridayEmpty = [];
-                let minFirstRate = 2, mrSlowStarter = [];
+                let maxMonDrop = 0, mrBlueMonday = [];
+                let maxFriDrop = 0, mrFridayEmpty = [];
+                let maxFirstDrop = 0, mrSlowStarter = [];
                 let maxLowerLosses = 0, mrUpsetVictim = [];
 
                 const hasMinGames = Object.values(memberStats).some(st => st.games >= 5);
@@ -2024,31 +2035,41 @@
                     if (gain > maxGain) { maxGain = gain; biggestGain = [id]; }
                     else if (gain === maxGain && maxGain > 0) { biggestGain.push(id); }
 
-                    // 1. ミスター内弁慶（格下勝率 - 格上勝率、各3戦以上）
-                    if ((st.lowerGames || 0) >= 3 && (st.higherGames || 0) >= 3) {
-                        const gap = (st.lowerWins / st.lowerGames) - (st.higherWins / st.higherGames);
-                        if (gap > maxUchiGap) { maxUchiGap = gap; mrUchibenkei = [id]; }
-                        else if (Math.abs(gap - maxUchiGap) < 1e-9 && maxUchiGap > 0) { mrUchibenkei.push(id); }
+                    const myAvg = st.games > 0 ? (st.wins / st.games) : 0;
+
+                    // 1. ミスター内弁慶（1位・レート最上位除外、格下勝率60%以上＆格上勝率40%以下）
+                    if (!topExcludeIds.has(id) && (st.lowerGames || 0) >= 3 && (st.higherGames || 0) >= 3) {
+                        const lr = st.lowerWins / st.lowerGames;
+                        const hr = st.higherWins / st.higherGames;
+                        if (lr >= 0.60 && hr <= 0.40) {
+                            const gap = lr - hr;
+                            if (gap > maxUchiGap) { maxUchiGap = gap; mrUchibenkei = [id]; }
+                            else if (Math.abs(gap - maxUchiGap) < 1e-9 && maxUchiGap > 0) { mrUchibenkei.push(id); }
+                        }
                     }
-                    // 2. ミスターブルーマンデー（月曜3戦以上で最低勝率）
+                    // 2. ミスターブルーマンデー（本人平均勝率 - 月曜勝率の落差最大）
                     const mon = st.dow && st.dow[1];
-                    if (mon && mon.g >= 3) {
-                        const r = mon.w / mon.g;
-                        if (r < minMonRate) { minMonRate = r; mrBlueMonday = [id]; }
-                        else if (Math.abs(r - minMonRate) < 1e-9) { mrBlueMonday.push(id); }
+                    if (st.games >= 5 && mon && mon.g >= 3) {
+                        const drop = myAvg - (mon.w / mon.g);
+                        if (drop > maxMonDrop) { maxMonDrop = drop; mrBlueMonday = [id]; }
+                        else if (Math.abs(drop - maxMonDrop) < 1e-9 && maxMonDrop > 0) { mrBlueMonday.push(id); }
                     }
-                    // 3. ミスター金曜ガス欠（金曜3戦以上で最低勝率）
+                    // 3. ミスター金曜ガス欠（本人平均勝率 - 金曜勝率の落差最大）
                     const fri = st.dow && st.dow[5];
-                    if (fri && fri.g >= 3) {
-                        const r = fri.w / fri.g;
-                        if (r < minFriRate) { minFriRate = r; mrFridayEmpty = [id]; }
-                        else if (Math.abs(r - minFriRate) < 1e-9) { mrFridayEmpty.push(id); }
+                    if (st.games >= 5 && fri && fri.g >= 3) {
+                        const drop = myAvg - (fri.w / fri.g);
+                        if (drop > maxFriDrop) { maxFriDrop = drop; mrFridayEmpty = [id]; }
+                        else if (Math.abs(drop - maxFriDrop) < 1e-9 && maxFriDrop > 0) { mrFridayEmpty.push(id); }
                     }
-                    // 4. ミスタースロースターター（当日初戦3戦以上で最低勝率）
-                    if ((st.firstMatchGames || 0) >= 3) {
-                        const r = st.firstMatchWins / st.firstMatchGames;
-                        if (r < minFirstRate) { minFirstRate = r; mrSlowStarter = [id]; }
-                        else if (Math.abs(r - minFirstRate) < 1e-9) { mrSlowStarter.push(id); }
+                    // 4. ミスタースロースターター（当日2戦目以降勝率 - 当日1戦目勝率の落差最大）
+                    const fg = st.firstMatchGames || 0;
+                    const lg = st.games - fg;
+                    if (fg >= 3 && lg >= 3) {
+                        const firstRate = st.firstMatchWins / fg;
+                        const laterRate = (st.wins - st.firstMatchWins) / lg;
+                        const drop = laterRate - firstRate;
+                        if (drop > maxFirstDrop) { maxFirstDrop = drop; mrSlowStarter = [id]; }
+                        else if (Math.abs(drop - maxFirstDrop) < 1e-9 && maxFirstDrop > 0) { mrSlowStarter.push(id); }
                     }
                     // 5. ミスター格下取りこぼし（低レート相手への敗数最多）
                     const ll = st.lowerLosses || 0;
@@ -2062,9 +2083,9 @@
                     biggestGain: maxGain > 0 ? biggestGain : [],
                     giantKiller: giantKillerId ? [giantKillerId] : [],
                     mrUchibenkei: maxUchiGap > 0 ? mrUchibenkei : [],
-                    mrBlueMonday: minMonRate < 1 ? mrBlueMonday : [],
-                    mrFridayEmpty: minFriRate < 1 ? mrFridayEmpty : [],
-                    mrSlowStarter: minFirstRate < 1 ? mrSlowStarter : [],
+                    mrBlueMonday: maxMonDrop > 0 ? mrBlueMonday : [],
+                    mrFridayEmpty: maxFriDrop > 0 ? mrFridayEmpty : [],
+                    mrSlowStarter: maxFirstDrop > 0 ? mrSlowStarter : [],
                     mrUpsetVictim: maxLowerLosses > 0 ? mrUpsetVictim : []
                 };
             },
@@ -2284,7 +2305,16 @@
                                     memberStats,
                                     h2h,
                                     dailySnapshots: Array.from(dailyMap.values()),
-                                    monthlyTitles: this.computeMonthlyTitlesFromStats(memberStats, giantKillerId),
+                                    monthlyTitles: (() => {
+                                        const topEx = new Set();
+                                        if (tempRanking.length > 0) topEx.add(tempRanking[0]);
+                                        let bestR = -1, bestRId = null;
+                                        tempMemberMap.forEach((mv, id) => {
+                                            if (mv.currentRating > bestR) { bestR = mv.currentRating; bestRId = id; }
+                                        });
+                                        if (bestRId) topEx.add(bestRId);
+                                        return this.computeMonthlyTitlesFromStats(memberStats, giantKillerId, topEx);
+                                    })(),
                                     rankingMatches,
                                     updatedAt: serverTimestamp()
                                 }
