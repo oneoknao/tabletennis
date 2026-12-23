@@ -77,6 +77,7 @@
         .tone-trend-down { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
         .tone-slate { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
         .tone-infamy { background: #1e293b; color: #f8fafc; border: 1px solid #0f172a; }
+        .tone-target { background: #fff1f2; color: #be123c; border: 1px solid #fda4af; }
         .tone-more-btn { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; cursor: pointer; }
         .tone-more-btn:hover { background: #cbd5e1; }
         .challenge-grid-a { margin-top: 8px; padding-top: 8px; border-top: 1px solid #f1f5f9; display: grid; gap: 8px; }
@@ -87,6 +88,14 @@
         .challenge-target-a { font-weight: 600; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .challenge-rem-a { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; color: #1d4ed8; white-space: nowrap; flex-shrink: 0; }
         .challenge-ready-a { font-weight: 800; color: #dc2626; white-space: nowrap; flex-shrink: 0; }
+        /* プリコンパイルCSS補完ユーティリティ */
+        .p-1\.5 { padding: 0.375rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .ml-1 { margin-left: 0.25rem; }
+        .rounded-b-lg { border-bottom-left-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
+        .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
     </style>
     <!-- Tailwind CSS（事前コンパイル済み） -->
     <style id="tailwind-precompiled">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.right-0{right:0}.top-0{top:0}.top-\[120px\]{top:120px}.top-\[72px\]{top:72px}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mr-4{margin-right:1rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.h-16{height:4rem}.h-3{height:.75rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-16{width:4rem}.w-28{width:7rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-x-4>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem*var(--tw-space-x-reverse));margin-left:calc(1rem*(1 - var(--tw-space-x-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-t-lg{border-top-left-radius:.5rem;border-top-right-radius:.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-b-4{border-bottom-width:4px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208/var(--tw-border-opacity,1))}.border-green-500{--tw-border-opacity:1;border-color:rgb(34 197 94/var(--tw-border-opacity,1))}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255/var(--tw-border-opacity,1))}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.border-yellow-200{--tw-border-opacity:1;border-color:rgb(254 240 138/var(--tw-border-opacity,1))}.border-yellow-400{--tw-border-opacity:1;border-color:rgb(250 204 21/var(--tw-border-opacity,1))}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8/var(--tw-border-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244/var(--tw-bg-opacity,1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-yellow-50{--tw-bg-opacity:1;background-color:rgb(254 252 232/var(--tw-bg-opacity,1))}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195/var(--tw-bg-opacity,1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.bg-opacity-50{--tw-bg-opacity:0.5}.bg-opacity-80{--tw-bg-opacity:0.8}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-yellow-50{--tw-gradient-from:#fefce8 var(--tw-gradient-from-position);--tw-gradient-to:hsla(55,92%,95%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74/var(--tw-text-opacity,1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61/var(--tw-text-opacity,1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234/var(--tw-text-opacity,1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14/var(--tw-text-opacity,1))}.opacity-50{opacity:.5}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-500{transition-duration:.5s}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.hover\:bg-blue-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.hover\:bg-gray-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.hover\:bg-gray-300:hover{--tw-bg-opacity:1;background-color:rgb(209 213 219/var(--tw-bg-opacity,1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.hover\:bg-green-600:hover{--tw-bg-opacity:1;background-color:rgb(22 163 74/var(--tw-bg-opacity,1))}.hover\:bg-indigo-600:hover{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.hover\:text-gray-800:hover{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-gray-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(156 163 175/var(--tw-ring-opacity,1))}@media (min-width:640px){.sm\:text-base{font-size:1rem;line-height:1.5rem}}</style>
@@ -446,15 +455,15 @@
                     </div>
                 </div>
 
-                <!-- Phase 3+: 歴代「ミスター〇〇」殿堂（過去全成績5種） -->
+                <!-- Phase 3+: 直近3か月 珍記録・殿堂（4種） -->
                 <div class="bg-white p-4 rounded-lg shadow mb-6">
-                    <h2 class="text-xl font-bold mb-2 border-b-2 border-red-500 pb-2">🎪 直近3か月「ミスター〇〇」殿堂</h2>
+                    <h2 class="text-xl font-bold mb-2 border-b-2 border-red-500 pb-2">🎪 直近3か月 珍記録・殿堂</h2>
                     <p class="text-xs text-gray-500 mb-3">直近3か月のローリング集計（入替戦のみ通算3戦以上）で自動更新される最新レコードです。</p>
                     <div class="space-y-2 text-xs">
                         <div class="p-2.5 rounded-lg bg-red-50 border border-red-200 flex justify-between items-center gap-2">
                             <div>
-                                <p class="font-bold text-red-700">🎭 ミスター練習番長</p>
-                                <p class="text-[10px] text-gray-600">通常勝率 − 入替戦勝率の落差が最大</p>
+                                <p class="font-bold text-red-700">🎭 ノミの心臓</p>
+                                <p class="text-[10px] text-gray-600">通常勝率 − 入替戦勝率が15%以上落ち込む部員（通算・入替戦3戦〜）</p>
                             </div>
                             <div class="text-right">
                                 <p v-if="allTimeMrRecords.mrPracticeKing" class="font-bold text-gray-800">{{ allTimeMrRecords.mrPracticeKing.name }}</p>
@@ -464,8 +473,8 @@
                         </div>
                         <div class="p-2.5 rounded-lg bg-purple-100 border border-purple-200 flex justify-between items-center gap-2">
                             <div>
-                                <p class="font-bold text-purple-800">😰 ミスター同格アレルギー</p>
-                                <p class="text-[10px] text-gray-600">本人平均勝率と比べて同格戦(±50pt)の落ち込みが最大</p>
+                                <p class="font-bold text-purple-800">😰 メンタル豆腐</p>
+                                <p class="text-[10px] text-gray-600">直近3か月で同格戦(±50pt)が本人平均比-10%以上の最大</p>
                             </div>
                             <div class="text-right">
                                 <p v-if="allTimeMrRecords.mrCloseAllergy" class="font-bold text-gray-800">{{ allTimeMrRecords.mrCloseAllergy.name }}</p>
@@ -475,8 +484,8 @@
                         </div>
                         <div class="p-2.5 rounded-lg bg-yellow-50 border border-yellow-200 flex justify-between items-center gap-2">
                             <div>
-                                <p class="font-bold text-yellow-800">🎯 ミスター〇〇専用機（最悪相性）</p>
-                                <p class="text-[10px] text-gray-600">通算10戦以上で本人平均勝率からの落ち込みが最大の相手</p>
+                                <p class="font-bold text-yellow-800">🎯 〇〇のお得意（最悪相性）</p>
+                                <p class="text-[10px] text-gray-600">通算10戦以上で通算平均勝率より15%以上低い最悪相性</p>
                             </div>
                             <div class="text-right">
                                 <p v-if="allTimeMrRecords.mrOpponentSpecific" class="font-bold text-gray-800">{{ allTimeMrRecords.mrOpponentSpecific.name }}</p>
@@ -484,21 +493,10 @@
                                 <p v-else class="text-[10px] text-gray-500">集計データ待ち</p>
                             </div>
                         </div>
-                        <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 flex justify-between items-center gap-2">
-                            <div>
-                                <p class="font-bold text-blue-800">📅 〇曜の鬼 ／ 〇曜の呪い（極端な曜日偏り）</p>
-                                <p class="text-[10px] text-gray-600">月〜金で平均勝率との乖離が最も大きい部員</p>
-                            </div>
-                            <div class="text-right">
-                                <p v-if="allTimeMrRecords.mrWeekdayMan" class="font-bold text-gray-800">{{ allTimeMrRecords.mrWeekdayMan.name }}</p>
-                                <p v-if="allTimeMrRecords.mrWeekdayMan" class="text-[10px] text-blue-800 font-mono">{{ allTimeMrRecords.mrWeekdayMan.detail }}</p>
-                                <p v-else class="text-[10px] text-gray-500">集計データ待ち</p>
-                            </div>
-                        </div>
                         <div class="p-2.5 rounded-lg bg-gray-100 border border-gray-200 flex justify-between items-center gap-2">
                             <div>
-                                <p class="font-bold text-gray-800">📉 ミスター月末失速</p>
-                                <p class="text-[10px] text-gray-600">25日〜月末の勝率が月初〜中盤より最も落ち込む部員</p>
+                                <p class="font-bold text-gray-800">📉 給料日デバフ</p>
+                                <p class="text-[10px] text-gray-600">25日〜月末（5戦〜）が月初〜中盤より12%以上落ち込む部員</p>
                             </div>
                             <div class="text-right">
                                 <p v-if="allTimeMrRecords.mrMonthEndSlump" class="font-bold text-gray-800">{{ allTimeMrRecords.mrMonthEndSlump.name }}</p>
@@ -528,7 +526,7 @@
                         <div class="p-2.5 rounded-lg bg-red-50 border border-red-200 flex justify-between items-center gap-2">
                             <div>
                                 <p class="font-bold text-red-700">👑 強きに弱く、弱きに強い（真・内弁慶）</p>
-                                <p class="text-[10px] text-gray-600">通算の格下勝率 − 格上勝率のギャップが部内最大（1位・最高レート除外）</p>
+                                <p class="text-[10px] text-gray-600">通算の格下勝率 − 格上勝率が+20%以上で部内最大（1位・最高レート除外）</p>
                             </div>
                             <div class="text-right">
                                 <p v-if="allTimeInfamyRecords.trueUchibenkei" class="font-bold text-gray-800">{{ allTimeInfamyRecords.trueUchibenkei.name }}</p>
@@ -539,7 +537,7 @@
                         <div class="p-2.5 rounded-lg bg-yellow-50 border border-yellow-200 flex justify-between items-center gap-2">
                             <div>
                                 <p class="font-bold text-yellow-800">🎰 レート錬金術師（下位周回のプロ）</p>
-                                <p class="text-[10px] text-gray-600">通算勝利数（20勝以上）のうち格下から稼いだ割合が最大</p>
+                                <p class="text-[10px] text-gray-600">通算勝利数（20勝以上）のうち格下から稼いだ割合が60%以上で最大</p>
                             </div>
                             <div class="text-right">
                                 <p v-if="allTimeInfamyRecords.rateAlchemist" class="font-bold text-gray-800">{{ allTimeInfamyRecords.rateAlchemist.name }}</p>
@@ -550,7 +548,7 @@
                         <div class="p-2.5 rounded-lg bg-purple-100 border border-purple-200 flex justify-between items-center gap-2">
                             <div>
                                 <p class="font-bold text-purple-800">🪑 借り物の王座（上位に勝てない番人）</p>
-                                <p class="text-[10px] text-gray-600">Top3以内で格上（高レート）相手への通算勝率が最も低い部員</p>
+                                <p class="text-[10px] text-gray-600">Top3以内で格上（高レート）相手への通算勝率が50%以下かつ最低の部員</p>
                             </div>
                             <div class="text-right">
                                 <p v-if="allTimeInfamyRecords.borrowedThrone" class="font-bold text-gray-800">{{ allTimeInfamyRecords.borrowedThrone.name }}</p>
@@ -573,13 +571,12 @@
                             <li>・<strong>🔥 月間MIP</strong>：その月でレートを最も上昇させた部員</li>
                             <li>・<strong>⚡ 月間金星王</strong>：その月で最大の格上撃破（1試合の獲得レート+18pt以上の最大）を達成した部員</li>
                         </ul>
-                        <p class="pt-1"><strong>🎪 不名誉系・月間「ミスター〇〇」（毎月自動確定）：</strong></p>
+                        <p class="pt-1"><strong>🎪 不名誉・ネタ系称号（直近30〜60日ローリング自動更新）：</strong></p>
                         <ul class="space-y-1">
-                            <li>・<strong>🏠 ミスター内弁慶</strong>：1位・レート最上位を除く中堅で、格下勝率60%以上＆格上勝率40%以下かつギャップ最大（各3戦以上）</li>
-                            <li>・<strong>🌧 ミスターブルーマンデー</strong>：本人平均勝率 − 月曜勝率の落差が最大（月曜3戦以上）</li>
-                            <li>・<strong>🪫 ミスター金曜ガス欠</strong>：本人平均勝率 − 金曜勝率の落差が最大（金曜3戦以上）</li>
-                            <li>・<strong>🐢 ミスタースロースターター</strong>：当日1戦目の平均レート増減（Elo期待値比）が最もマイナス（3戦以上）</li>
-                            <li>・<strong>💸 ミスター格下取りこぼし</strong>：低レート相手への合計損失レートが最多（試合数バイアス排除）</li>
+                            <li>・<strong>🏠 お山の大将</strong>：1位・レート最上位を除く部員で、格下勝率70%以上＆格上勝率30%以下（格差40%以上・各3戦〜）※通算「真・内弁慶」と差別化</li>
+                            <li>・<strong>🐢 スロースターター</strong>：当日1戦目の平均レート増減（Elo期待値比）が-3.0pt以下の最小（3戦〜）</li>
+                            <li>・<strong>💸 お金配りおじさん</strong>：格下戦5戦以上で、1試合あたりの平均損失レートが3.0pt以上の最大</li>
+                            <li>・<strong>🎯 今日のねらい目（曜日傾向・当日限定）</strong>：直近3か月で「今日の曜日」に5戦以上（全体15戦〜）かつ平均勝率より15%以上低い部員カードに当日だけ自動点灯</li>
                         </ul>
                     </div>
                 </div>
@@ -596,7 +593,7 @@
                             前月の月次スナップショットを再確認・確定する
                         </button>
                         <button @click="recalculateAllMonthlySummaries()" class="w-full bg-indigo-500 text-white py-2 rounded-lg text-xs font-bold hover:bg-indigo-600 transition">
-                            全月の「ミスター〇〇」集計を一括再計算する（初回のみ）
+                            全月の称号・詳細集計を一括再計算する（初回のみ）
                         </button>
                     </div>
                 </div>
@@ -712,9 +709,9 @@
                                 </span>
                             </div>
 
-                            <!-- 個人「ミスター〇〇」プロフィール -->
+                            <!-- 個人 珍記録・傾向プロフィール -->
                             <div v-if="selectedMemberMrProfile.tags.length > 0" class="bg-white p-2 rounded border border-purple-200 text-xs space-y-1">
-                                <p class="text-[10px] font-bold text-purple-800">🎪 あなたの「ミスター〇〇」プロフィール</p>
+                                <p class="text-[10px] font-bold text-purple-800">🎪 珍記録・プレースタイル傾向</p>
                                 <div class="flex flex-wrap gap-1">
                                     <span v-for="(tag, idx) in selectedMemberMrProfile.tags" :key="'mr-'+idx"
                                           class="pill-badge" :class="tag.cls">
@@ -1191,11 +1188,11 @@
                         agg[id] = {
                             wins: 0, losses: 0, games: 0,
                             higherWins: 0, higherGames: 0,
-                            lowerWins: 0, lowerGames: 0, lowerLosses: 0, lowerLostRating: 0, lowerLostRating: 0,
+                            lowerWins: 0, lowerGames: 0, lowerLosses: 0, lowerLostRating: 0,
                             closeWins: 0, closeGames: 0,
                             rankMatchWins: 0, rankMatchGames: 0,
                             normalWins: 0, normalGames: 0,
-                            firstMatchWins: 0, firstMatchGames: 0, firstMatchRatingDelta: 0, firstMatchRatingDelta: 0,
+                            firstMatchWins: 0, firstMatchGames: 0, firstMatchRatingDelta: 0,
                             monthEndWins: 0, monthEndGames: 0,
                             nonMonthEndWins: 0, nonMonthEndGames: 0,
                             dow: { 1:{w:0,g:0}, 2:{w:0,g:0}, 3:{w:0,g:0}, 4:{w:0,g:0}, 5:{w:0,g:0} }
@@ -1257,8 +1254,8 @@
                         agg[id] = {
                             wins: 0, losses: 0, games: 0,
                             higherWins: 0, higherGames: 0,
-                            lowerWins: 0, lowerGames: 0, lowerLosses: 0, lowerLostRating: 0, lowerLostRating: 0,
-                            firstMatchWins: 0, firstMatchGames: 0, firstMatchRatingDelta: 0, firstMatchRatingDelta: 0,
+                            lowerWins: 0, lowerGames: 0, lowerLosses: 0, lowerLostRating: 0,
+                            firstMatchWins: 0, firstMatchGames: 0, firstMatchRatingDelta: 0,
                             dow: { 1:{w:0,g:0}, 2:{w:0,g:0}, 3:{w:0,g:0}, 4:{w:0,g:0}, 5:{w:0,g:0} }
                         };
                     }
@@ -1305,10 +1302,13 @@
                 Object.entries(agg).forEach(([id, st]) => { if (activeIds.has(id)) filtered[id] = st; });
                 return this.computeMonthlyTitlesFromStats(filtered, null, topEx);
             },
-            // リアルタイム近況タイトル5種（毎日・数試合ごとに変動）
+            // リアルタイム近況タイトル5種（毎日・数試合ごとに変動／月初は前月キャッシュも連結）
             liveTrendTitles() {
                 const activeList = this.activeMembers;
-                const desc = [...this.currentMonthMatches].sort((a, b) => (b.date?.seconds || 0) - (a.date?.seconds || 0));
+                const prevKey = getPrevMonthKey(this.currentMonthKey);
+                const prevMatches = this.pastMonthMatchesCache[prevKey] || [];
+                const combined = prevMatches.length > 0 ? [...this.currentMonthMatches, ...prevMatches] : [...this.currentMonthMatches];
+                const desc = combined.sort((a, b) => (b.date?.seconds || 0) - (a.date?.seconds || 0));
                 const nowSec = Math.floor(Date.now() / 1000);
                 const weekAgoSec = nowSec - 7 * 86400;
 
@@ -1395,8 +1395,9 @@
                     }
                     return agg[id];
                 };
-                // 確定済み過去月を合算
+                // 確定済み過去月を合算（当月サマリーの二重計上を防止）
                 this.sortedSummaryKeys.forEach(mk => {
+                    if (mk >= this.currentMonthKey) return;
                     const ms = this.monthlySummaries[mk]?.memberStats || {};
                     Object.entries(ms).forEach(([id, st]) => {
                         const a = ensure(id);
@@ -1467,6 +1468,7 @@
             allTimeH2HMap() {
                 const h2h = {};
                 this.sortedSummaryKeys.forEach(mk => {
+                    if (mk >= this.currentMonthKey) return;
                     const mh = this.monthlySummaries[mk]?.h2h || {};
                     Object.entries(mh).forEach(([k, v]) => { h2h[k] = (h2h[k] || 0) + v; });
                 });
@@ -1476,20 +1478,43 @@
                 });
                 return h2h;
             },
-            // 直近3か月ローリング（入替戦のみ通算3戦以上）の「ミスター〇〇」殿堂
+            // 案1：今日の曜日（月〜金）で顕著に勝率が落ち込む部員を「今日のねらい目」として抽出（直近3か月）
+            todayWeekdayTargets() {
+                const map = {};
+                const jstNow = new Date(Date.now() + 9 * 3600 * 1000);
+                const todayDow = jstNow.getUTCDay(); // 1=月..5=金
+                if (todayDow < 1 || todayDow > 5) return map;
+                const dowNames = { 1: '月曜', 2: '火曜', 3: '水曜', 4: '木曜', 5: '金曜' };
+                const agg = this.rolling90dAggregatedStats;
+                const activeIds = new Set(this.activeMembers.map(m => m.id));
+                Object.entries(agg).forEach(([id, st]) => {
+                    if (!activeIds.has(id) || !st || st.games < 15) return;
+                    const d = st.dow && st.dow[todayDow];
+                    if (!d || d.g < 5) return;
+                    const avg = st.wins / st.games;
+                    const dr = d.w / d.g;
+                    const drop = avg - dr;
+                    if (drop >= 0.15) {
+                        map[id] = {
+                            dowName: dowNames[todayDow],
+                            dowPct: Math.round(dr * 100),
+                            dropPct: Math.round(drop * 100)
+                        };
+                    }
+                });
+                return map;
+            },
+            // 直近3か月ローリング（入替戦のみ通算3戦以上）の珍記録・殿堂
             allTimeMrRecords() {
                 const aggAll = this.allTimeAggregatedStats;
                 const agg = this.rolling90dAggregatedStats;
                 const activeIds = new Set(this.activeMembers.map(m => m.id));
-                const dowNames = { 1: '月曜', 2: '火曜', 3: '水曜', 4: '木曜', 5: '金曜' };
 
-                // 6. ミスター練習番長 (通算: 通常勝率 - 入替戦勝率、入替戦3戦以上)
+                // ノミの心臓 (通算: 通常勝率 - 入替戦勝率 >= 15%、入替戦3戦以上)
                 let mrPracticeKing = null, bestPracGap = 0;
-                // 7. ミスター同格アレルギー (直近3か月: 本人平均勝率 - 同格±50pt勝率の落差最大)
+                // メンタル豆腐 (直近3か月: 本人平均勝率 - 同格±50pt勝率 >= 10%)
                 let mrCloseAllergy = null, bestCloseDrop = 0;
-                // 9. 〇曜の鬼 / 〇曜の呪い (直近3か月: 月〜金で平均勝率との乖離最大)
-                let mrWeekdayMan = null, bestDowDev = 0;
-                // 10. ミスター月末失速 (直近3か月: 月初中盤勝率 - 月末勝率)
+                // 給料日デバフ (直近3か月: 月末5戦以上・通常10戦以上で落差12%以上)
                 let mrMonthEndSlump = null, bestEndDrop = 0;
 
                 Object.entries(aggAll).forEach(([id, stAll]) => {
@@ -1499,7 +1524,7 @@
                         const nr = stAll.normalWins / stAll.normalGames;
                         const rr = stAll.rankMatchWins / stAll.rankMatchGames;
                         const gap = nr - rr;
-                        if (gap > bestPracGap) {
+                        if (gap >= 0.15 && gap > bestPracGap) {
                             bestPracGap = gap;
                             mrPracticeKing = { id, name, detail: `通常${Math.round(nr*100)}% → 入替戦${Math.round(rr*100)}% (${stAll.rankMatchGames}戦)` };
                         }
@@ -1514,50 +1539,30 @@
                         const avg = st.wins / st.games;
                         const cr = st.closeWins / st.closeGames;
                         const drop = avg - cr;
-                        if (drop > bestCloseDrop) {
+                        if (drop >= 0.10 && drop > bestCloseDrop) {
                             bestCloseDrop = drop;
                             mrCloseAllergy = { id, name, detail: `平均${Math.round(avg*100)}% → 同格${Math.round(cr*100)}% (-${Math.round(drop*100)}%)` };
                         }
                     }
-                    if (st.games >= 10) {
-                        const avg = st.wins / st.games;
-                        [1,2,3,4,5].forEach(d => {
-                            if (st.dow[d].g >= 3) {
-                                const dr = st.dow[d].w / st.dow[d].g;
-                                const diff = dr - avg;
-                                if (Math.abs(diff) > bestDowDev) {
-                                    bestDowDev = Math.abs(diff);
-                                    const isDemon = diff >= 0;
-                                    const role = isDemon ? `🔥 ${dowNames[d]}の鬼` : `👻 ${dowNames[d]}の呪い`;
-                                    const sign = diff >= 0 ? '+' : '';
-                                    mrWeekdayMan = {
-                                        id, name: `${name}（${role}）`,
-                                        dowLabel: role,
-                                        detail: `${dowNames[d]} ${Math.round(dr*100)}% (平均比 ${sign}${Math.round(diff*100)}%)`
-                                    };
-                                }
-                            }
-                        });
-                    }
-                    if (st.monthEndGames >= 3 && st.nonMonthEndGames >= 8) {
+                    if (st.monthEndGames >= 5 && st.nonMonthEndGames >= 10) {
                         const er = st.monthEndWins / st.monthEndGames;
                         const ner = st.nonMonthEndWins / st.nonMonthEndGames;
                         const drop = ner - er;
-                        if (drop > bestEndDrop) {
+                        if (drop >= 0.12 && drop > bestEndDrop) {
                             bestEndDrop = drop;
                             mrMonthEndSlump = { id, name, detail: `通常${Math.round(ner*100)}% → 月末${Math.round(er*100)}%` };
                         }
                     }
                 });
 
-                // 8. ミスター〇〇専用機（通算10戦以上で本人平均勝率からの落差最大）
+                // 〇〇のお得意（通算同士に期間統一：通算20戦以上・対特定相手10戦以上・平均比-15%以上）
                 let mrOpponentSpecific = null, bestOppDrop = 0;
                 const h2h = this.allTimeH2HMap;
                 const activeList = this.activeMembers;
                 for (let i = 0; i < activeList.length; i++) {
                     const a = activeList[i];
-                    const ast = agg[a.id];
-                    if (!ast || ast.games < 15) continue;
+                    const ast = aggAll[a.id];
+                    if (!ast || ast.games < 20) continue;
                     const avgA = ast.wins / ast.games;
                     for (let j = 0; j < activeList.length; j++) {
                         if (i === j) continue;
@@ -1568,20 +1573,20 @@
                         if (total >= 10) {
                             const rate = w / total;
                             const drop = avgA - rate;
-                            if (drop > bestOppDrop) {
+                            if (drop >= 0.15 && drop > bestOppDrop) {
                                 bestOppDrop = drop;
                                 mrOpponentSpecific = {
                                     id: a.id,
-                                    name: `${a.name}（ミスター${b.name}専用機）`,
-                                    shortTitle: `ミスター${b.name}専用機`,
-                                    detail: `対${b.name} ${Math.round(rate*100)}% (平均比-${Math.round(drop*100)}%)`
+                                    name: `${a.name}（${b.name}のお得意）`,
+                                    shortTitle: `${b.name}のお得意`,
+                                    detail: `対${b.name} ${Math.round(rate*100)}% (通算平均比-${Math.round(drop*100)}%)`
                                 };
                             }
                         }
                     }
                 }
 
-                return { mrPracticeKing, mrCloseAllergy, mrOpponentSpecific, mrWeekdayMan, mrMonthEndSlump };
+                return { mrPracticeKing, mrCloseAllergy, mrOpponentSpecific, mrMonthEndSlump };
             },
             // 通算4種の汚名レコード（弱者ハンター・真内弁慶・レート錬金術師・借り物の王座）
             allTimeInfamyRecords() {
@@ -1634,27 +1639,28 @@
                         const lr = st.lowerWins / st.lowerGames;
                         const hr = st.higherWins / st.higherGames;
                         const gap = lr - hr;
-                        if (gap > bestTrueGap) {
+                        if (gap >= 0.20 && gap > bestTrueGap) {
                             bestTrueGap = gap;
                             trueUchibenkei = { id, name, detail: `格下${Math.round(lr*100)}% vs 格上${Math.round(hr*100)}%` };
                         }
                     }
                     if (st.wins >= 20 && st.lowerWins > 0) {
                         const share = st.lowerWins / st.wins;
-                        if (share > bestLowerWinShare) {
+                        if (share >= 0.60 && share > bestLowerWinShare) {
                             bestLowerWinShare = share;
                             rateAlchemist = { id, name, detail: `勝利の${Math.round(share*100)}%が格下戦 (${st.lowerWins}/${st.wins}勝)` };
                         }
                     }
                 });
 
-                // 5. 🪑 借り物の王座（Top3以内で格上への通算勝率が最も低い部員）
+                // 5. 🪑 借り物の王座（Top3以内で格上への通算勝率が50%以下かつ最も低い部員）
                 let borrowedThrone = null, worstTop3HigherRate = 2, tieLastGames = -1;
                 const top3Ids = ranking.slice(0, 3);
                 top3Ids.forEach((id, rIdx) => {
                     const st = agg[id];
                     if (!st || st.higherGames < 5) return;
                     const hr = st.higherWins / st.higherGames;
+                    if (hr > 0.50) return;
                     const vsLast = lastId ? ((h2h[`${id}__${lastId}`] || 0) + (h2h[`${lastId}__${id}`] || 0)) : 0;
                     if (hr < worstTop3HigherRate || (Math.abs(hr - worstTop3HigherRate) < 1e-9 && vsLast > tieLastGames)) {
                         worstTop3HigherRate = hr;
@@ -1668,25 +1674,33 @@
 
                 return { weakHunter, trueUchibenkei, rateAlchemist, borrowedThrone };
             },
-            // 個人詳細モーダル用「ミスター〇〇」プロフィール
+            // 個人詳細モーダル用 珍記録・傾向プロフィール
             selectedMemberMrProfile() {
                 if (!this.selectedMember) return { tags: [] };
                 const sId = this.selectedMember.id;
                 const tags = [];
-                const dowNames = { 1: '月曜', 2: '火曜', 3: '水曜', 4: '木曜', 5: '金曜' };
+
+                // 当日限定の曜日「ねらい目」チェック
+                const todayTarget = this.todayWeekdayTargets[sId];
+                if (todayTarget) {
+                    tags.push({
+                        label: `🎯 ${todayTarget.dowName}のねらい目 (${todayTarget.dowPct}% / 平均比-${todayTarget.dropPct}%)`,
+                        cls: 'bg-red-50 text-red-700'
+                    });
+                }
 
                 // 殿堂入り該当チェック
                 const rec = this.allTimeMrRecords;
-                if (rec.mrPracticeKing?.id === sId) tags.push({ label: `🎭 ミスター練習番長 (${rec.mrPracticeKing.detail})`, cls: 'bg-red-100 text-red-700' });
-                if (rec.mrCloseAllergy?.id === sId) tags.push({ label: `😰 ミスター同格アレルギー (${rec.mrCloseAllergy.detail})`, cls: 'bg-purple-100 text-purple-800' });
-                if (rec.mrMonthEndSlump?.id === sId) tags.push({ label: `📉 ミスター月末失速 (${rec.mrMonthEndSlump.detail})`, cls: 'bg-gray-200 text-gray-800' });
+                if (rec.mrPracticeKing?.id === sId) tags.push({ label: `🎭 ノミの心臓 (${rec.mrPracticeKing.detail})`, cls: 'bg-red-100 text-red-700' });
+                if (rec.mrCloseAllergy?.id === sId) tags.push({ label: `😰 メンタル豆腐 (${rec.mrCloseAllergy.detail})`, cls: 'bg-purple-100 text-purple-800' });
+                if (rec.mrMonthEndSlump?.id === sId) tags.push({ label: `📉 給料日デバフ (${rec.mrMonthEndSlump.detail})`, cls: 'bg-gray-200 text-gray-800' });
                 const inf = this.allTimeInfamyRecords;
                 if (inf.weakHunter?.id === sId) tags.push({ label: `🦅 弱者ハンター (${inf.weakHunter.detail})`, cls: 'bg-gray-200 text-gray-800' });
                 if (inf.trueUchibenkei?.id === sId) tags.push({ label: `👑 真・内弁慶 (${inf.trueUchibenkei.detail})`, cls: 'bg-red-100 text-red-700' });
                 if (inf.rateAlchemist?.id === sId) tags.push({ label: `🎰 レート錬金術師 (${inf.rateAlchemist.detail})`, cls: 'bg-yellow-100 text-yellow-800' });
                 if (inf.borrowedThrone?.id === sId) tags.push({ label: `🪑 借り物の王座 (${inf.borrowedThrone.detail})`, cls: 'bg-purple-100 text-purple-800' });
 
-                // 個人ごとの「ミスター〇〇専用機」&「ミスター〇〇キラー」（10戦以上・平均比落差）
+                // 個人ごとの「〇〇のお得意」&「〇〇キラー」（10戦以上・平均比落差）
                 const h2h = this.allTimeH2HMap;
                 const myAgg = this.allTimeAggregatedStats[sId];
                 const myAvg = (myAgg && myAgg.games > 0) ? (myAgg.wins / myAgg.games) : 0.5;
@@ -1704,32 +1718,10 @@
                     }
                 });
                 if (worstOpp) {
-                    tags.push({ label: `🎯 ミスター${worstOpp.name}専用機 (${worstOpp.pct}% / 平均比-${worstOpp.diff}%)`, cls: 'bg-yellow-100 text-yellow-800' });
+                    tags.push({ label: `🎯 ${worstOpp.name}のお得意 (${worstOpp.pct}% / 平均比-${worstOpp.diff}%)`, cls: 'bg-yellow-100 text-yellow-800' });
                 }
                 if (bestOpp) {
-                    tags.push({ label: `⚔ ミスター${bestOpp.name}キラー (${bestOpp.pct}% / 平均比+${bestOpp.diff}%)`, cls: 'bg-green-100 text-green-700' });
-                }
-
-                // 個人ごとの「ミスター〇曜日の男」（5戦以上ある曜日で平均勝率との乖離最大）
-                const st = this.allTimeAggregatedStats[sId];
-                if (st && st.games >= 10) {
-                    const avg = st.wins / st.games;
-                    let bestD = null, bestDiff = 0;
-                    [1,2,3,4,5].forEach(d => {
-                        if (st.dow[d].g >= 5) {
-                            const diff = (st.dow[d].w / st.dow[d].g) - avg;
-                            if (Math.abs(diff) > Math.abs(bestDiff)) { bestDiff = diff; bestD = d; }
-                        }
-                    });
-                    if (bestD !== null) {
-                        const pct = Math.round((st.dow[bestD].w / st.dow[bestD].g) * 100);
-                        const sign = bestDiff >= 0 ? '+' : '';
-                        const dowTitle = bestDiff >= 0 ? `🔥 ${dowNames[bestD]}の鬼` : `👻 ${dowNames[bestD]}の呪い`;
-                        tags.push({
-                            label: `${dowTitle} (${pct}% / 平均比${sign}${Math.round(bestDiff*100)}%)`,
-                            cls: bestDiff >= 0 ? 'bg-blue-100 text-blue-800' : 'bg-red-50 text-red-700'
-                        });
-                    }
+                    tags.push({ label: `⚔ ${bestOpp.name}キラー (${bestOpp.pct}% / 平均比+${bestOpp.diff}%)`, cls: 'bg-green-100 text-green-700' });
                 }
                 return { tags };
             },
@@ -1938,11 +1930,9 @@
                     if (sum.monthlyTitles?.bestRate?.includes(sId)) titles.push(`👑${prefix} 最高勝率`);
                     if (sum.monthlyTitles?.biggestGain?.includes(sId)) titles.push(`🔥${prefix} MIP`);
                     if (sum.monthlyTitles?.giantKiller?.includes(sId)) titles.push(`⚡${prefix} 金星王`);
-                    if (sum.monthlyTitles?.mrUchibenkei?.includes(sId)) titles.push(`🏠${prefix} ミスター内弁慶`);
-                    if (sum.monthlyTitles?.mrBlueMonday?.includes(sId)) titles.push(`🌧${prefix} ミスターブルーマンデー`);
-                    if (sum.monthlyTitles?.mrFridayEmpty?.includes(sId)) titles.push(`🪫${prefix} ミスター金曜ガス欠`);
-                    if (sum.monthlyTitles?.mrSlowStarter?.includes(sId)) titles.push(`🐢${prefix} ミスタースロースターター`);
-                    if (sum.monthlyTitles?.mrUpsetVictim?.includes(sId)) titles.push(`💸${prefix} ミスター格下取りこぼし`);
+                    if (sum.monthlyTitles?.mrUchibenkei?.includes(sId)) titles.push(`🏠${prefix} お山の大将`);
+                    if (sum.monthlyTitles?.mrSlowStarter?.includes(sId)) titles.push(`🐢${prefix} スロースターター`);
+                    if (sum.monthlyTitles?.mrUpsetVictim?.includes(sId)) titles.push(`💸${prefix} お金配りおじさん`);
                 });
 
                 const achievements = [];
@@ -2031,14 +2021,6 @@
             dbPath() {
                 return `/artifacts/${firebaseConfig.appId}/public/data/`;
             },
-            hasLastMonthAward(memberId) {
-                const t = this.lastMonthTitles;
-                return t.mostWins.includes(memberId) || t.bestRate.includes(memberId)
-                    || t.biggestGain.includes(memberId) || t.giantKiller.includes(memberId)
-                    || t.mrUchibenkei.includes(memberId) || t.mrBlueMonday.includes(memberId)
-                    || t.mrFridayEmpty.includes(memberId) || t.mrSlowStarter.includes(memberId)
-                    || t.mrUpsetVictim.includes(memberId);
-            },
             getChallengesForMember(memberId) {
                 const myRank = this.getRank(memberId);
                 if (myRank <= 0) return [];
@@ -2082,16 +2064,17 @@
                 if (lm.biggestGain.includes(memberId)) badges.push({ key: 'lm_mip', label: `🔥${lm.monthLabel}MIP`, toneClass: 'tone-gold' });
                 if (lm.giantKiller.includes(memberId)) badges.push({ key: 'lm_gk', label: `⚡${lm.monthLabel}金星王`, toneClass: 'tone-gold' });
 
+                const todayTarget = this.todayWeekdayTargets[memberId];
+                if (todayTarget) badges.push({ key: 'today_target', label: `🎯${todayTarget.dowName}のねらい目(-${todayTarget.dropPct}%)`, toneClass: 'tone-target' });
+
                 const st = this.liveTrendTitles.streakMap[memberId];
                 if (st?.type === 'win') badges.push({ key: 'st_win', label: `⚡${st.count}連勝中`, toneClass: 'tone-trend-up' });
                 if (st?.type === 'loss') badges.push({ key: 'st_loss', label: `🌀${st.count}連敗沼`, toneClass: 'tone-trend-down' });
 
                 const mr = this.rollingRecentMrTitles;
-                if (mr.mrUchibenkei.includes(memberId)) badges.push({ key: 'mr_uchi', label: '🏠ミスター内弁慶', toneClass: 'tone-slate' });
-                if (mr.mrBlueMonday.includes(memberId)) badges.push({ key: 'mr_mon', label: '🌧ミスターブルーマンデー', toneClass: 'tone-slate' });
-                if (mr.mrFridayEmpty.includes(memberId)) badges.push({ key: 'mr_fri', label: '🪫ミスター金曜ガス欠', toneClass: 'tone-slate' });
-                if (mr.mrSlowStarter.includes(memberId)) badges.push({ key: 'mr_slow', label: '🐢ミスタースロースターター', toneClass: 'tone-slate' });
-                if (mr.mrUpsetVictim.includes(memberId)) badges.push({ key: 'mr_upset', label: '💸ミスター格下取りこぼし', toneClass: 'tone-slate' });
+                if (mr.mrUchibenkei.includes(memberId)) badges.push({ key: 'mr_uchi', label: '🏠お山の大将', toneClass: 'tone-slate' });
+                if (mr.mrSlowStarter.includes(memberId)) badges.push({ key: 'mr_slow', label: '🐢スロースターター', toneClass: 'tone-slate' });
+                if (mr.mrUpsetVictim.includes(memberId)) badges.push({ key: 'mr_upset', label: '💸お金配りおじさん', toneClass: 'tone-slate' });
 
                 const inf = this.allTimeInfamyRecords;
                 if (inf.weakHunter?.id === memberId) badges.push({ key: 'inf_weak', label: '🦅弱者ハンター', toneClass: 'tone-infamy' });
@@ -2139,6 +2122,7 @@
                     if (Object.values(loaded).every(Boolean)) {
                         this.loading = false;
                         this.finalizePreviousMonthIfNeeded(false);
+                        this.preloadPrevMonthIfNeeded();
                     }
                 };
 
@@ -2189,6 +2173,19 @@
                         else if (op.type === 'delete') batch.delete(op.ref);
                     });
                     await batch.commit();
+                }
+            },
+            async preloadPrevMonthIfNeeded() {
+                if (this.currentMonthMatches.length >= 40) return;
+                const prevKey = getPrevMonthKey(this.currentMonthKey);
+                if (!prevKey || this.pastMonthMatchesCache[prevKey] || !this.monthlySummaries[prevKey]) return;
+                try {
+                    const snap = await getDocs(
+                        query(collection(this.db, this.dbPath() + `matches_monthly/${prevKey}/items`), orderBy('date', 'desc'))
+                    );
+                    this.pastMonthMatchesCache[prevKey] = markRaw(snap.docs.map(d => Object.freeze({ id: d.id, ...d.data() })));
+                } catch (err) {
+                    console.warn("前月補完読込スキップ:", err);
                 }
             },
             async onHistoryMonthChange() {
@@ -2485,44 +2482,36 @@
 
                     const myAvg = st.games > 0 ? (st.wins / st.games) : 0;
 
-                    // 1. ミスター内弁慶（1位・レート最上位除外、格下勝率60%以上＆格上勝率40%以下）
+                    // 1. ミスター内弁慶（通算版「真・内弁慶」と差別化：短期の極端な格下70%以上＆格上30%以下・格差40%以上）
                     if (!topExcludeIds.has(id) && (st.lowerGames || 0) >= 3 && (st.higherGames || 0) >= 3) {
                         const lr = st.lowerWins / st.lowerGames;
                         const hr = st.higherWins / st.higherGames;
-                        if (lr >= 0.60 && hr <= 0.40) {
-                            const gap = lr - hr;
+                        const gap = lr - hr;
+                        if (lr >= 0.70 && hr <= 0.30 && gap >= 0.40) {
                             if (gap > maxUchiGap) { maxUchiGap = gap; mrUchibenkei = [id]; }
                             else if (Math.abs(gap - maxUchiGap) < 1e-9 && maxUchiGap > 0) { mrUchibenkei.push(id); }
                         }
                     }
-                    // 2. ミスターブルーマンデー（本人平均勝率 - 月曜勝率の落差最大）
-                    const mon = st.dow && st.dow[1];
-                    if (st.games >= 5 && mon && mon.g >= 3) {
-                        const drop = myAvg - (mon.w / mon.g);
-                        if (drop > maxMonDrop) { maxMonDrop = drop; mrBlueMonday = [id]; }
-                        else if (Math.abs(drop - maxMonDrop) < 1e-9 && maxMonDrop > 0) { mrBlueMonday.push(id); }
-                    }
-                    // 3. ミスター金曜ガス欠（本人平均勝率 - 金曜勝率の落差最大）
-                    const fri = st.dow && st.dow[5];
-                    if (st.games >= 5 && fri && fri.g >= 3) {
-                        const drop = myAvg - (fri.w / fri.g);
-                        if (drop > maxFriDrop) { maxFriDrop = drop; mrFridayEmpty = [id]; }
-                        else if (Math.abs(drop - maxFriDrop) < 1e-9 && maxFriDrop > 0) { mrFridayEmpty.push(id); }
-                    }
-                    // 4. ミスタースロースターター（当日1戦目の平均レート増減が最もマイナス＝Elo期待値比）
+                    // 4. ミスタースロースターター（当日1戦目の平均レート増減が-3.0pt以下・3戦以上）
                     const fg = st.firstMatchGames || 0;
                     if (fg >= 3 && typeof st.firstMatchRatingDelta === 'number') {
                         const avgFirstDelta = st.firstMatchRatingDelta / fg;
-                        if (avgFirstDelta < 0) {
+                        if (avgFirstDelta <= -3.0) {
                             const drop = -avgFirstDelta;
                             if (drop > maxFirstDrop) { maxFirstDrop = drop; mrSlowStarter = [id]; }
                             else if (Math.abs(drop - maxFirstDrop) < 1e-9 && maxFirstDrop > 0) { mrSlowStarter.push(id); }
                         }
                     }
-                    // 5. ミスター格下取りこぼし（低レート相手への合計損失レート最多＝試合数バイアス排除）
+                    // 5. ミスター格下取りこぼし（格下戦5戦以上・1試合あたり平均損失レート3.0pt以上で最大）
+                    const lg = st.lowerGames || 0;
                     const lostPt = st.lowerLostRating || 0;
-                    if (lostPt > maxLowerLosses) { maxLowerLosses = lostPt; mrUpsetVictim = [id]; }
-                    else if (Math.abs(lostPt - maxLowerLosses) < 1e-9 && maxLowerLosses > 0) { mrUpsetVictim.push(id); }
+                    if (lg >= 5 && lostPt > 0) {
+                        const avgLost = lostPt / lg;
+                        if (avgLost >= 3.0) {
+                            if (avgLost > maxLowerLosses) { maxLowerLosses = avgLost; mrUpsetVictim = [id]; }
+                            else if (Math.abs(avgLost - maxLowerLosses) < 1e-9 && maxLowerLosses > 0) { mrUpsetVictim.push(id); }
+                        }
+                    }
                 });
 
                 return {
@@ -2542,7 +2531,7 @@
                     alert("確定済みの過去月データがありません。");
                     return;
                 }
-                if (!confirm("全過去月の「ミスター〇〇」集計を一括再計算します（数秒〜十数秒かかります）。実行しますか？")) return;
+                if (!confirm("全過去月の称号・詳細集計を一括再計算します（数秒〜十数秒かかります）。実行しますか？")) return;
                 await this.runPartialRecalculation({ targetMonthKey: this.sortedSummaryKeys[0], silent: false });
             },
             async finalizePreviousMonthIfNeeded(manual = false) {
