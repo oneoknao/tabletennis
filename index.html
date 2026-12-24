@@ -408,52 +408,72 @@
 
             <!-- 情報タブ -->
             <section v-show="activeTab === 'info'" v-if="!loading">
-                <!-- 新規部員追加 -->
-                <div class="bg-white p-4 rounded-lg shadow mb-6">
-                    <h2 class="text-xl font-bold mb-4 border-b-2 border-indigo-500 pb-2">新規部員追加</h2>
-                    <form @submit.prevent="addMember">
-                        <input v-model="newMemberName" type="text" placeholder="新しい部員の名前" class="w-full p-2 border rounded-md mb-2" required>
-                        <button type="submit" class="w-full bg-indigo-500 text-white py-2 rounded-lg font-bold hover:bg-indigo-600 transition">部員を追加</button>
+                <!-- 管理者操作パスワードロック（新規部員追加・部員管理） -->
+                <div v-if="!isAdminUnlocked" class="bg-white p-4 rounded-lg shadow mb-6">
+                    <h2 class="text-xl font-bold mb-2 border-b-2 border-indigo-500 pb-2">🔒 管理者操作（新規部員追加・部員管理）</h2>
+                    <p class="text-xs text-gray-600 mb-3">
+                        新規部員の追加や休部・復帰・削除を行うには、管理者パスワードを入力してください。
+                    </p>
+                    <form @submit.prevent="unlockAdmin" class="flex gap-2">
+                        <input v-model="adminPasswordInput" type="password" placeholder="管理者パスワード" class="flex-1 p-2 border rounded-md text-sm" required>
+                        <button type="submit" class="bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-indigo-600 transition">解除</button>
                     </form>
+                    <p v-if="adminAuthError" class="text-xs text-red-600 font-semibold mt-2">{{ adminAuthError }}</p>
                 </div>
 
-                <!-- Phase 3: 部員管理（幽霊部員の一時退避・復帰・削除） -->
-                <div class="bg-white p-4 rounded-lg shadow mb-6">
-                    <h2 class="text-xl font-bold mb-2 border-b-2 border-red-500 pb-2">部員管理（休部・復帰・削除）</h2>
-                    <p class="text-xs text-gray-600 mb-3">
-                        一時退避（休部）した部員はランキング・試合入力・グラフから非表示になりますが、過去履歴は安全に保持されます。
-                    </p>
+                <template v-else>
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-2.5 mb-4 flex justify-between items-center">
+                        <span class="text-xs font-bold text-green-700">🔓 管理者モード解除中（新規部員追加・部員管理）</span>
+                        <button type="button" @click="lockAdmin" class="btn-xs bg-gray-200 text-gray-700 hover:bg-gray-300">ロックする</button>
+                    </div>
+                    <!-- 新規部員追加 -->
+                    <div class="bg-white p-4 rounded-lg shadow mb-6">
+                        <h2 class="text-xl font-bold mb-4 border-b-2 border-indigo-500 pb-2">新規部員追加</h2>
+                        <form @submit.prevent="addMember">
+                            <input v-model="newMemberName" type="text" placeholder="新しい部員の名前" class="w-full p-2 border rounded-md mb-2" required>
+                            <button type="submit" class="w-full bg-indigo-500 text-white py-2 rounded-lg font-bold hover:bg-indigo-600 transition">部員を追加</button>
+                        </form>
+                    </div>
 
-                    <h3 class="text-xs font-bold text-gray-600 mb-2">現役部員（{{ activeMembers.length }}名）</h3>
-                    <ul class="space-y-2 mb-4">
-                        <li v-for="m in activeMembers" :key="m.id" class="flex justify-between items-center p-2 bg-gray-50 rounded border border-gray-200 text-sm">
-                            <div>
-                                <span class="font-semibold">{{ m.name }}</span>
-                                <span class="text-xs text-gray-500 font-mono"> Rate:{{ Math.round(m.currentRating) }}</span>
-                            </div>
-                            <div class="flex gap-1">
-                                <button @click="setMemberStatus(m, 'inactive')" class="btn-xs bg-yellow-400 text-white">休部へ</button>
-                                <button @click="openDeleteMemberModal(m)" class="btn-xs bg-red-500 text-white">削除</button>
-                            </div>
-                        </li>
-                    </ul>
+                    <!-- Phase 3: 部員管理（幽霊部員の一時退避・復帰・削除） -->
+                    <div class="bg-white p-4 rounded-lg shadow mb-6">
+                        <h2 class="text-xl font-bold mb-2 border-b-2 border-red-500 pb-2">部員管理（休部・復帰・削除）</h2>
+                        <p class="text-xs text-gray-600 mb-3">
+                            一時退避（休部）した部員はランキング・試合入力・グラフから非表示になりますが、過去履歴は安全に保持されます。
+                        </p>
 
-                    <div v-if="inactiveMembers.length > 0">
-                        <h3 class="text-xs font-bold text-gray-600 mb-2">一時退避（休部）中（{{ inactiveMembers.length }}名）</h3>
-                        <ul class="space-y-2">
-                            <li v-for="m in inactiveMembers" :key="m.id" class="flex justify-between items-center p-2 bg-yellow-50 rounded border border-yellow-200 text-sm">
+                        <h3 class="text-xs font-bold text-gray-600 mb-2">現役部員（{{ activeMembers.length }}名）</h3>
+                        <ul class="space-y-2 mb-4">
+                            <li v-for="m in activeMembers" :key="m.id" class="flex justify-between items-center p-2 bg-gray-50 rounded border border-gray-200 text-sm">
                                 <div>
-                                    <span class="font-semibold text-gray-700">{{ m.name }}</span>
-                                    <span class="text-xs text-gray-500 font-mono"> 凍結Rate:{{ Math.round(m.currentRating) }}</span>
+                                    <span class="font-semibold">{{ m.name }}</span>
+                                    <span class="text-xs text-gray-500 font-mono"> Rate:{{ Math.round(m.currentRating) }}</span>
                                 </div>
                                 <div class="flex gap-1">
-                                    <button @click="openRestoreMemberModal(m)" class="btn-xs bg-blue-500 text-white">復帰する</button>
+                                    <button @click="setMemberStatus(m, 'inactive')" class="btn-xs bg-yellow-400 text-white">休部へ</button>
                                     <button @click="openDeleteMemberModal(m)" class="btn-xs bg-red-500 text-white">削除</button>
                                 </div>
                             </li>
                         </ul>
+
+                        <div v-if="inactiveMembers.length > 0">
+                            <h3 class="text-xs font-bold text-gray-600 mb-2">一時退避（休部）中（{{ inactiveMembers.length }}名）</h3>
+                            <ul class="space-y-2">
+                                <li v-for="m in inactiveMembers" :key="m.id" class="flex justify-between items-center p-2 bg-yellow-50 rounded border border-yellow-200 text-sm">
+                                    <div>
+                                        <span class="font-semibold text-gray-700">{{ m.name }}</span>
+                                        <span class="text-xs text-gray-500 font-mono"> 凍結Rate:{{ Math.round(m.currentRating) }}</span>
+                                    </div>
+                                    <div class="flex gap-1">
+                                        <button @click="openRestoreMemberModal(m)" class="btn-xs bg-blue-500 text-white">復帰する</button>
+                                        <button @click="openDeleteMemberModal(m)" class="btn-xs bg-red-500 text-white">削除</button>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
+
+                </template>
 
                 <!-- Phase 3+: 直近3か月 珍記録・殿堂（4種） -->
                 <div class="bg-white p-4 rounded-lg shadow mb-6">
@@ -907,6 +927,7 @@
     const INITIAL_RATING = 1500;
     const USE_LOCAL_CACHE = true;
     const BATCH_CHUNK_SIZE = 400;
+    const ADMIN_PASSWORD = 'krkppc2026'; // 管理者パスワード（必要に応じて変更してください）
 
     const { markRaw } = Vue;
 
@@ -999,6 +1020,9 @@
                 monthlySummaries: {},
                 ranking: [],
                 challengeRights: [],
+                isAdminUnlocked: false,
+                adminPasswordInput: '',
+                adminAuthError: '',
                 newMemberName: '',
                 match: { winnerId: '', loserId: '' },
                 rankingMatch: { challengeId: '', winnerId: '' },
@@ -2232,7 +2256,24 @@
                 }
                 return text;
             },
+            unlockAdmin() {
+                if (this.adminPasswordInput === ADMIN_PASSWORD) {
+                    this.isAdminUnlocked = true;
+                    this.adminAuthError = '';
+                    this.adminPasswordInput = '';
+                } else {
+                    this.adminAuthError = 'パスワードが正しくありません。';
+                }
+            },
+            lockAdmin() {
+                this.isAdminUnlocked = false;
+                this.adminPasswordInput = '';
+                this.adminAuthError = '';
+                this.memberToRestore = null;
+                this.memberToDelete = null;
+            },
             async addMember() {
+                if (!this.isAdminUnlocked) { alert('管理者パスワードを解除してください。'); return; }
                 if (!this.newMemberName.trim() || this.members.some(m => m.name === this.newMemberName.trim() && m.status !== 'deleted')) {
                     alert('名前が空か、同じ名前の部員が既に存在します。'); return;
                 }
@@ -2253,6 +2294,7 @@
             },
             // Phase 3: 一時退避（休部）
             async setMemberStatus(member, newStatus) {
+                if (!this.isAdminUnlocked) { alert('管理者パスワードを解除してください。'); return; }
                 if (!confirm(`${member.name}さんを一時退避（休部）にしますか？\n※ランキングと試合入力から非表示になり、過去履歴は保持されます。`)) return;
                 try {
                     const base = this.dbPath();
@@ -2269,6 +2311,7 @@
             },
             // Phase 3: 休部からの復帰モーダル（順位手動選択＋レート・挑戦権リセット選択）
             openRestoreMemberModal(member) {
+                if (!this.isAdminUnlocked) { alert('管理者パスワードを解除してください。'); return; }
                 this.memberToRestore = member;
                 this.restoreResetRating = false;
                 this.restoreResetChallenges = true;
@@ -2277,6 +2320,7 @@
                 this.restoreRankIndex = base.length;
             },
             async confirmRestoreMember() {
+                if (!this.isAdminUnlocked) { alert('管理者パスワードを解除してください。'); return; }
                 if (!this.memberToRestore) return;
                 const member = this.memberToRestore;
                 try {
@@ -2308,10 +2352,12 @@
                 }
             },
             openDeleteMemberModal(member) {
+                if (!this.isAdminUnlocked) { alert('管理者パスワードを解除してください。'); return; }
                 this.memberToDelete = member;
                 this.deleteResetRating = false;
             },
             async confirmDeleteMember() {
+                if (!this.isAdminUnlocked) { alert('管理者パスワードを解除してください。'); return; }
                 if (!this.memberToDelete) return;
                 const member = this.memberToDelete;
                 try {
